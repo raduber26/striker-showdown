@@ -1,16 +1,17 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Striker Showdown — the entry for make.fun's "Make the best soccer game".
+// An original 5-a-side arcade soccer game, drawn on a top-down 2D canvas:
+// Red Rovers take on Blue Bolts across a two-minute match, and the first
+// side to three goals lifts the cup. The player drives striker number nine
+// with keyboard and mouse while teammates and opponents play on their own.
+// Everything runs from the plain files in game/ — no build step, no remote
+// fetches — so it opens straight from disk in a desktop browser. The four
+// screenshots in screenshots/ are genuine frames captured from the game,
+// and this program gathers game/ plus screenshots/ into the output folder
+// and asks the vendored make.fun library to write the dossier the judge reads.
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// To try it yourself, run `node serve.ts` and visit http://localhost:8080.
+// A local run stands in for the grader's /output like this:
+//   MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
